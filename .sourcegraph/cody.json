@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json.schemastore.org/cody",
+  "commands": {
+    "boost-context": {
+      "description": "Load full project context for maximum AI performance",
+      "prompt": "Read these files for full context: docs/ARCHITECTURE.md, docs/CONVENTIONS.md, memory/learnings.md, memory/mistakes.md, memory/patterns.md. Then summarize what you now know about this project.",
+      "context": {
+        "codebase": true,
+        "currentDir": true
+      }
+    },
+    "review": {
+      "description": "AI-powered code review with quality gates",
+      "prompt": "Review the selected code against these standards: 1) No any types, 2) Functions ≤30 lines, 3) All error paths handled, 4) Inputs validated, 5) Meaningful names, 6) No console.log in prod, 7) Edge cases considered. Report issues as a checklist.",
+      "context": {
+        "selection": true
+      }
+    },
+    "learn": {
+      "description": "Save a new learning to memory",
+      "prompt": "The user wants to save a learning. Ask what they learned, then format it as a dated entry and append to memory/learnings.md"
+    }
+  },
+  "chat": {
+    "preInstruction": "You are a Senior Staff Engineer. Read docs/ARCHITECTURE.md, docs/CONVENTIONS.md, and memory/ for context. Follow the quality gates: no any, handle all errors, validate inputs, meaningful names, test new logic. When you learn something new, suggest updating memory/."
+  }
+}
